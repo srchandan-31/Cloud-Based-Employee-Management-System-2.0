@@ -7,9 +7,14 @@ on:
   pull_request:
     branches: [main]
 
+
 jobs:
   build-and-test:
     runs-on: ubuntu-latest
+
+    defaults:
+      run:
+        working-directory: ./Cloud-Based-Employee-Management-System-2.0
 
     steps:
       - name: Checkout source code
@@ -21,13 +26,10 @@ jobs:
           python-version: "3.12"
 
       - name: Install dependencies
-        run: |
-          pip install -r requirements.txt
+        run: pip install -r requirements.txt
 
       - name: Check Python syntax
-        run: |
-          python -m compileall -q app.py
+        run: python -m compileall -q app.py
 
       - name: Verify Flask installation
-        run: |
-          python -c "import flask; print('Flask installed successfully')"
+        run: python -c "import flask; print('Flask installed successfully')"
