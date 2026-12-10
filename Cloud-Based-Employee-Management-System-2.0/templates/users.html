@@ -1,0 +1,4 @@
+{% extends "base.html" %}{% block title %}User Management{% endblock %}{% block content %}
+<h2>User management</h2><div class="table-responsive"><table class="table table-striped align-middle"><thead><tr><th>Name</th><th>Username</th><th>Email</th><th>Department</th><th>Role</th><th>Update role</th></tr></thead><tbody>
+{% for u in users %}<tr><td>{{ u.name }}</td><td>{{ u.username }}</td><td>{{ u.email }}</td><td>{{ u.department }}</td><td>{{ u.role }}</td><td><form class="d-flex gap-2" method="post" action="{{ url_for('update_role', user_id=u.id) }}"><select class="form-select form-select-sm" name="role">{% for r in ['employee','manager','admin'] %}<option value="{{ r }}" {% if u.role == r %}selected{% endif %}>{{ r|title }}</option>{% endfor %}</select><button class="btn btn-sm btn-primary">Save</button></form></td></tr>{% endfor %}
+</tbody></table></div>{% endblock %}

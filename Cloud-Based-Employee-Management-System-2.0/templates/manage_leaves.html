@@ -1,0 +1,7 @@
+{% extends "base.html" %}{% block title %}Leave Approvals{% endblock %}{% block content %}
+<h2>Leave approvals</h2><div class="table-responsive"><table class="table table-striped align-middle"><thead><tr><th>Employee</th><th>Dates</th><th>Reason</th><th>Status</th><th>Action</th></tr></thead><tbody>
+{% for l in leaves|reverse %}<tr><td>{{ l.employee }}</td><td>{{ l.start_date }} – {{ l.end_date }}</td><td>{{ l.reason }}</td><td>{{ l.status }}</td><td>{% if l.status == 'Pending' %}
+<form class="d-inline" method="post" action="{{ url_for('review_leave', leave_id=l.id, decision='approve') }}"><button class="btn btn-sm btn-success">Approve</button></form>
+<form class="d-inline" method="post" action="{{ url_for('review_leave', leave_id=l.id, decision='reject') }}"><button class="btn btn-sm btn-outline-danger">Reject</button></form>
+{% else %}<span class="text-muted">Reviewed by {{ l.reviewed_by }}</span>{% endif %}</td></tr>{% else %}<tr><td colspan="5">No leave requests.</td></tr>{% endfor %}
+</tbody></table></div>{% endblock %}

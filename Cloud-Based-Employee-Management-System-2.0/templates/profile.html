@@ -1,0 +1,4 @@
+{% extends "base.html" %}{% block title %}Profile{% endblock %}{% block content %}
+<h2>My Profile</h2><div class="card mb-4"><div class="card-body"><p><strong>Name:</strong> {{ user.name }}</p><p><strong>Username:</strong> {{ user.username }}</p><p><strong>Email:</strong> {{ user.email }}</p><p><strong>Department:</strong> {{ user.department or 'Not set' }}</p><p><strong>Role:</strong> {{ user.role|title }}</p>
+{% if user.resume %}<p><strong>Resume:</strong> <a href="{{ url_for('download_resume', filename=user.resume) }}">Download current resume</a></p>{% endif %}</div></div>
+<div class="card"><div class="card-body"><h5>Upload resume</h5><p class="text-muted">PDF, DOC, or DOCX. Maximum size: 5 MB.</p><form method="post" action="{{ url_for('upload_resume') }}" enctype="multipart/form-data"><input class="form-control mb-3" type="file" name="resume" accept=".pdf,.doc,.docx" required><button class="btn btn-primary">Upload</button></form></div></div>{% endblock %}

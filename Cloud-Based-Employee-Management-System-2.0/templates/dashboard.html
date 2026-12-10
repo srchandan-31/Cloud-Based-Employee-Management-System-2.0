@@ -1,0 +1,14 @@
+{% extends "base.html" %}{% block title %}Dashboard{% endblock %}{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-4"><div><h2>Hello, {{ current_user.name }}</h2><p class="text-muted mb-0">{{ current_user.role|title }} · {{ current_user.department or 'Department not set' }}</p></div><span class="badge text-bg-primary p-2">{{ current_user.role|upper }}</span></div>
+<div class="row g-3 mb-4">
+{% for label, value in stats.items() %}<div class="col-md-4"><div class="card stat-card"><div class="card-body"><div class="text-muted">{{ label|title }}</div><div class="display-6 fw-semibold">{{ value }}</div></div></div></div>{% endfor %}
+</div>
+{% if current_user.role == 'employee' %}
+<a class="btn btn-primary mb-3" href="{{ url_for('leave') }}">Request leave</a>
+<h4>My leave requests</h4><div class="table-responsive"><table class="table table-striped"><thead><tr><th>From</th><th>To</th><th>Reason</th><th>Status</th></tr></thead><tbody>
+{% for l in leaves if l.user_id == current_user.id %}<tr><td>{{ l.start_date }}</td><td>{{ l.end_date }}</td><td>{{ l.reason }}</td><td>{{ l.status }}</td></tr>{% else %}<tr><td colspan="4">No leave requests yet.</td></tr>{% endfor %}
+</tbody></table></div>
+{% else %}
+<h4>Recent leave requests</h4><div class="table-responsive"><table class="table table-striped"><thead><tr><th>Employee</th><th>Dates</th><th>Reason</th><th>Status</th></tr></thead><tbody>
+{% for l in leaves[-8:]|reverse %}<tr><td>{{ l.employee }}</td><td>{{ l.start_date }} – {{ l.end_date }}</td><td>{{ l.reason }}</td><td>{{ l.status }}</td></tr>{% else %}<tr><td colspan="4">No leave requests.</td></tr>{% endfor %}
+</tbody></table></div>{% endif %}{% endblock %}

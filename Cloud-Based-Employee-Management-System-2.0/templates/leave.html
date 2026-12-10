@@ -1,0 +1,6 @@
+{% extends "base.html" %}{% block title %}Request Leave{% endblock %}{% block content %}
+<div class="form-card card shadow-sm"><div class="card-body p-4"><h2>Request leave</h2><form method="post">
+<label class="form-label">Start date</label><input class="form-control mb-3" type="date" name="start_date" required>
+<label class="form-label">End date</label><input class="form-control mb-3" type="date" name="end_date" required>
+<label class="form-label">Reason</label><textarea class="form-control mb-3" name="reason" rows="4" required></textarea>
+<button class="btn btn-primary">Submit request</button> <a class="btn btn-outline-secondary" href="{{ url_for('dashboard') }}">Cancel</a></form></div></div>{% endblock %}
