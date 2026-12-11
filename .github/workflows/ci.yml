@@ -33,3 +33,18 @@ jobs:
 
       - name: Verify Flask installation
         run: python -c "import flask; print('Flask installed successfully')"
+
+
+      - name: Verify GitHub Secrets and Variables
+        env:
+          APP_ENV: ${{ vars.APP_ENV }}
+          DEMO_TOKEN: ${{ secrets.DEMO_TOKEN }}
+        run: |
+          echo "Environment: $APP_ENV"
+          if [ -n "$DEMO_TOKEN" ]; then
+            echo "Secret is configured"
+          else
+            echo "Secret is missing"
+            exit 1
+          fi
+
